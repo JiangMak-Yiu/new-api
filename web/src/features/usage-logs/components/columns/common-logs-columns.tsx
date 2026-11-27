@@ -763,6 +763,8 @@ export function useCommonLogsColumns(
                   {cacheReadTokens > 0 && (
                     <span className='text-muted-foreground/60'>
                       {t('Cache')}↓ {cacheReadTokens.toLocaleString()}
+                      {promptTokens > 0 &&
+                        ` (${((cacheReadTokens / promptTokens) * 100).toFixed(1)}%)`}
                     </span>
                   )}
                   {cacheWriteTokens > 0 && (

@@ -305,6 +305,8 @@ export function CommonLogMobileCard<TData>(props: {
           {cacheRead > 0 && (
             <span>
               {t('Cache')} ↓ {cacheRead.toLocaleString()}
+              {log.prompt_tokens > 0 &&
+                ` (${((cacheRead / log.prompt_tokens) * 100).toFixed(1)}%)`}
             </span>
           )}
           {cacheWrite > 0 && (
